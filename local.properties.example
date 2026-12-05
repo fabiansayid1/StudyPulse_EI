@@ -1,0 +1,5 @@
+# Copia este archivo a local.properties y completa tus valores locales.
+sdk.dir=RUTA_LOCAL_DE_TU_ANDROID_SDK
+googleBooksApiKey=TU_API_KEY_DE_GOOGLE_BOOKS
+facebookAppId=TU_FACEBOOK_APP_ID
+facebookClientToken=TU_FACEBOOK_CLIENT_TOKEN

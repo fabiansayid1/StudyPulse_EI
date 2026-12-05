@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FFF1F5FB</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="blue">#FF78AFFF</color>
+    <color name="blue_dark">#FF9BC2FF</color>
+    <color name="surface">#FF202938</color>
+    <color name="muted">#FFB0BBCB</color>
+    <color name="subject_coral">#FFF66C77</color>
+    <color name="subject_mint">#FF50BDA2</color>
+    <color name="subject_blue">#FF559BFA</color>
+    <color name="deadline_overdue">#FFFF7777</color>
+</resources>
