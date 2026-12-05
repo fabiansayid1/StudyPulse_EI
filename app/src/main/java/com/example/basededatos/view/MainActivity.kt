@@ -1,4 +1,3 @@
-
 package com.example.basededatos.view
 
 import android.content.Intent
@@ -120,6 +119,7 @@ class MainActivity : AppCompatActivity() {
             object : FacebookCallback<LoginResult> {
 
                 override fun onSuccess(result: LoginResult) {
+                    googleCredentialRequestActive = false
                     authViewModel.loginWithFacebookToken(
                         result.accessToken.token
                     )
@@ -182,12 +182,8 @@ class MainActivity : AppCompatActivity() {
             savedSession.provider != "password"
         ) {
             val matchingFirebaseUser = firebaseUser?.takeIf {
-                it.email.equals(
-                    savedSession.email,
-                    ignoreCase = true
-                ) &&
-                        (savedSession.uid.isNullOrBlank() ||
-                                savedSession.uid == it.uid)
+                (!savedSession.uid.isNullOrBlank() && savedSession.uid == it.uid) ||
+                        it.email.equals(savedSession.email, ignoreCase = true)
             }
 
             if (matchingFirebaseUser != null) {
@@ -309,6 +305,7 @@ class MainActivity : AppCompatActivity() {
         try {
             LoginManager.getInstance().logInWithReadPermissions(
                 this,
+                facebookCallbackManager,
                 listOf("email", "public_profile")
             )
         } catch (error: FacebookException) {

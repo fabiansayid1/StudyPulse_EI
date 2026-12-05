@@ -1,10 +1,10 @@
 package com.example.basededatos.network
 
-import com.facebook.login.LoginManager
 import android.content.Context
 import androidx.credentials.ClearCredentialStateRequest
 import androidx.credentials.CredentialManager
 import androidx.credentials.exceptions.ClearCredentialException
+import com.facebook.login.LoginManager
 import com.google.firebase.FirebaseApp
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.FirebaseUser
@@ -28,7 +28,11 @@ object GoogleAuthSession {
 
     suspend fun signOut(context: Context) {
         if (isConfigured(context)) FirebaseAuth.getInstance().signOut()
-        LoginManager.getInstance().logOut()
+        try {
+            LoginManager.getInstance().logOut()
+        } catch (_: Exception) {
+            // Facebook SDK may not be initialized yet.
+        }
         try {
             CredentialManager.create(context).clearCredentialState(ClearCredentialStateRequest())
         } catch (_: ClearCredentialException) {

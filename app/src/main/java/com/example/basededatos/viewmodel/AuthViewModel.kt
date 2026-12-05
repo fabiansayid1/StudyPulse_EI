@@ -1,4 +1,3 @@
-
 package com.example.basededatos.viewmodel
 
 import androidx.lifecycle.LiveData
@@ -210,12 +209,13 @@ class AuthViewModel(
     ) {
         val email = firebaseUser.email
             ?.takeIf { it.isNotBlank() }
-            ?: throw IllegalStateException(
-                "Facebook o Google no proporcionó un correo electrónico. Revisa los permisos de la cuenta."
-            )
+            ?: firebaseUser.providerData
+                .firstOrNull { !it.email.isNullOrBlank() }
+                ?.email
+            ?: "${firebaseUser.uid}@facebook.studypulse.local"
 
         val profile = userStore.saveFederatedProfile(
-            name = firebaseUser.displayName.orEmpty(),
+            name = firebaseUser.displayName?.takeIf { it.isNotBlank() } ?: "Estudiante",
             email = email,
             providerUid = firebaseUser.uid,
             provider = provider
